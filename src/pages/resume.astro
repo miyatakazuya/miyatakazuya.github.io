@@ -1,0 +1,18 @@
+---
+import BrowserLayout from '../layouts/BrowserLayout.astro';
+---
+
+<BrowserLayout title="Resume | Kazuya's Portfolio">
+    <div class="w-full h-full flex flex-col">
+        <div class="flex justify-between items-center mb-4 px-2">
+            <h1 class="text-2xl font-bold border-b-2 border-dashed border-[var(--border-color)]">Resume</h1>
+            <a href="/resume.pdf" download class="bg-[var(--color-retro-accent)] text-black px-4 py-1 border-2 border-black hover:brightness-110 font-bold shadow-[2px_2px_0px_0px_black] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_black] transition-all text-sm">
+                Download PDF
+            </a>
+        </div>
+        
+        <div class="flex-grow border-2 border-[var(--border-color)] bg-white overflow-hidden relative">
+            <iframe src="/resume.pdf" class="w-full h-full" title="Kazuya Miyata Resume"></iframe>
+        </div>
+    </div>
+</BrowserLayout>

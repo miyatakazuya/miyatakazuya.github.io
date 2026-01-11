@@ -1,0 +1,74 @@
+---
+import BrowserLayout from '../layouts/BrowserLayout.astro';
+
+const projects = [
+  {
+    title: "UCSD ECE148 Team 14",
+    image: "/images/istari.jpg", 
+    description: "Autonomous vehicle course project using ROS2 and computer vision. Developed lane following and object detection algorithms for a 1/10th scale car. We implemented a PID controller for lane centering and a YOLO-based object detector for stop sign and pedestrian recognition. The system runs on an NVIDIA Jetson Orin Nano.",
+    tags: ["ROS2", "Python", "Computer Vision", "Autonomous Driving", "NVIDIA Jetson"],
+    link: "https://github.com/UCSD-ECEMAE-148/fall-2025-final-project-team-14"
+  },
+  {
+    title: "TritonUAS",
+    image: "/images/toothless.jpg",
+    description: "Software lead for Triton UAS, designing and programming autonomous flight systems. The pipeline processes image and telemetry data to perform coordinate transformations and object tracking. We compete in the AUVSI SUAS competition, where we are tasked with autonomous waypoint navigation, obstacle avoidance, and air-delivery.",
+    tags: ["UAV", "C++", "Python", "OpenCV", "Docker"],
+    link: null
+  },
+  {
+    title: "Istari UAV",
+    image: "/images/istari.jpg",
+    description: "Fabricated an ultra-lightweight UAV. Conducted material research on PLA variants using MATLAB and NumPy to evaluate aerial performance and optimize cost efficiency. The goal was to create a rapidly manufacturable drone frame that could withstand flight stresses while minimizing weight.",
+    tags: ["UAV", "MATLAB", "Research", "Pandas", "Rapid Prototyping"],
+    link: null
+  }
+];
+---
+
+<BrowserLayout title="Projects | Kazuya's Portfolio">
+    <div class="max-w-5xl mx-auto">
+        <h1 class="text-4xl mb-8 border-b-4 border-dashed border-[var(--border-color)] inline-block pb-2">All Projects</h1>
+        
+        <div class="space-y-12">
+            {projects.map(project => (
+                <div class="border-4 border-[var(--border-color)] bg-[var(--card-bg)] shadow-[8px_8px_0px_0px_var(--border-color)] p-0 overflow-hidden flex flex-col md:flex-row text-[var(--text-color)]">
+                    
+                    <!-- Large Image Section -->
+                    <div class="w-full md:w-1/2 border-b-4 md:border-b-0 md:border-r-4 border-[var(--border-color)] relative group">
+                        <img src={project.image} alt={project.title} class="w-full h-full object-cover min-h-[300px]" />
+                        <div class="absolute inset-0 bg-black opacity-0 group-hover:opacity-10 transition-opacity"></div>
+                    </div>
+
+                    <!-- Content Section -->
+                    <div class="w-full md:w-1/2 p-8 flex flex-col">
+                        <h2 class="text-3xl font-bold mb-4 uppercase tracking-wide">{project.title}</h2>
+                        <div class="mb-6 flex-grow">
+                             <p class="text-lg leading-relaxed opacity-90">{project.description}</p>
+                        </div>
+
+                        <div class="mt-auto">
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                {project.tags.map(tag => (
+                                    <span class="text-sm font-mono bg-yellow-100 dark:bg-zinc-800 px-2 py-1 border border-[var(--border-color)]">
+                                        #{tag}
+                                    </span>
+                                ))}
+                            </div>
+
+                            {project.link ? (
+                                <a href={project.link} target="_blank" class="inline-block w-full text-center bg-[var(--color-retro-accent)] text-black px-6 py-3 border-2 border-black hover:brightness-110 font-bold shadow-[4px_4px_0px_0px_black] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_black] transition-all uppercase tracking-wider">
+                                    View Project
+                                </a>
+                            ) : (
+                                <button disabled class="w-full text-center bg-gray-300 dark:bg-gray-700 text-gray-500 px-6 py-3 border-2 border-[var(--border-color)] font-bold cursor-not-allowed uppercase tracking-wider">
+                                    Internal Project
+                                </button>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</BrowserLayout>
