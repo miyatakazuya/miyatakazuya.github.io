@@ -29,7 +29,6 @@ const inactiveClass =
     <body
         class="h-screen w-screen overflow-hidden flex items-center justify-center md:p-4 p-0 font-retro relative"
     >
-        <!-- Ghost Message (Behind Browser) -->
         <div
             id="ghost-message"
             class="absolute inset-0 flex items-center justify-center text-6xl font-bold opacity-0 transition-opacity duration-500 pointer-events-none z-0 text-[var(--text-color)]"
@@ -205,15 +204,11 @@ const inactiveClass =
         </div>
 
         <style>
-            /* Minimized State */
             .minimized {
-                transform: translateY(
-                    calc(100vh - 3.5rem)
-                ); /* Mobile default (h-14 header) */
+                transform: translateY(calc(100vh - 3.5rem));
             }
             @media (min-width: 768px) {
                 .minimized {
-                    /* Desktop: (100vh - 3rem header) - 5vh top margin = 95vh - 3rem */
                     transform: translateY(calc(95vh - 3rem));
                 }
             }

@@ -1,86 +1,126 @@
 ---
-import BrowserLayout from '../layouts/BrowserLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import BrowserLayout from "../layouts/BrowserLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
 
 const projects = [
-  {
-    title: "UCSD ECE148 Team 14",
-    image: "/images/istari.jpg", // Using placeholder until user provides image or I can grab one
-    description: "Autonomous vehicle course project using ROS2 and computer vision. Developed lane following and object detection algorithms for a 1/10th scale car.",
-    tags: ["ROS2", "Python", "Computer Vision", "Autonomous Driving"],
-    link: "https://github.com/UCSD-ECEMAE-148/fall-2025-final-project-team-14"
-  },
-  {
-    title: "TritonUAS",
-    image: "/images/toothless.jpg",
-    description: "Software lead for Triton UAS, designing and programming autonomous flight systems. The pipeline processes image and telemetry data to perform coordinate transformations and object tracking.",
-    tags: ["UAV", "C++", "Python", "OpenCV"]
-  },
-  {
-    title: "Istari UAV",
-    image: "/images/istari.jpg",
-    description: "Fabricated an ultra-lightweight UAV. Conducted material research on PLA variants using MATLAB and NumPy to evaluate aerial performance and optimize cost efficiency.",
-    tags: ["UAV", "MATLAB", "Research", "Pandas"]
-  }
+    {
+        title: "UCSD ECE148 Team 14",
+        image: "/images/istari.jpg",
+        description:
+            "Autonomous vehicle course project using ROS2 and computer vision. Developed lane following and object detection algorithms for a 1/10th scale car.",
+        tags: ["ROS2", "Python", "Computer Vision", "Autonomous Driving"],
+        link: "https://github.com/UCSD-ECEMAE-148/fall-2025-final-project-team-14",
+    },
+    {
+        title: "TritonUAS",
+        image: "/images/toothless.jpg",
+        description:
+            "Software lead for Triton UAS, designing and programming autonomous flight systems. The pipeline processes image and telemetry data to perform coordinate transformations and object tracking.",
+        tags: ["UAV", "C++", "Python", "OpenCV"],
+    },
+    {
+        title: "Istari UAV",
+        image: "/images/istari.jpg",
+        description:
+            "Fabricated an ultra-lightweight UAV. Conducted material research on PLA variants using MATLAB and NumPy to evaluate aerial performance and optimize cost efficiency.",
+        tags: ["UAV", "MATLAB", "Research", "Pandas"],
+    },
 ];
 ---
 
 <BrowserLayout title="Projects | Kazuya's Portfolio">
-    <div class="max-w-[90rem] mx-auto grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-8 h-full">
-        
-        <!-- Sidebar / About Section -->
+    <div
+        class="max-w-[90rem] mx-auto grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-8 h-full"
+    >
         <aside class="flex flex-col space-y-6">
-            <div class="border-2 border-[var(--border-color)] p-6 bg-[var(--card-bg)] shadow-[4px_4px_0px_0px_var(--border-color)]">
+            <div
+                class="border-2 border-[var(--border-color)] p-6 bg-[var(--card-bg)] shadow-[4px_4px_0px_0px_var(--border-color)]"
+            >
                 <h2 class="text-3xl font-bold mb-4">Hi there, I'm Kazuya!</h2>
                 <p class="text-lg leading-snug mb-4">
-                    I'm a developer passionate about <span class="bg-yellow-200 dark:bg-yellow-800 dark:text-white px-1 border border-[var(--border-color)]">Autonomous Robotics</span> and Computer Science. 
+                    I'm a developer passionate about <span
+                        class="bg-yellow-200 dark:bg-yellow-800 dark:text-white px-1 border border-[var(--border-color)]"
+                        >Autonomous Robotics</span
+                    > and Computer Science.
                 </p>
                 <p class="text-base opacity-80 mb-6">
-                     I love building things that move and think. Check out my work on the right!
+                    I love building things that move and think. Check out my
+                    work on the right!
                 </p>
 
                 <div class="flex flex-col space-y-3">
-                    <a href="https://www.linkedin.com/in/kazmiyata/" target="_blank" class="flex items-center space-x-2 hover:text-[var(--color-retro-accent)] transition-colors">
-                        <!-- Simple Retro Icon mockups -->
-                        <span class="w-6 h-6 bg-blue-700 flex items-center justify-center text-white font-bold text-xs border border-black">in</span>
+                    <a
+                        href="https://www.linkedin.com/in/kazmiyata/"
+                        target="_blank"
+                        class="flex items-center space-x-2 hover:text-[var(--color-retro-accent)] transition-colors"
+                    >
+                        <span
+                            class="w-6 h-6 bg-blue-700 flex items-center justify-center text-white font-bold text-xs border border-black"
+                            >in</span
+                        >
                         <span>LinkedIn</span>
                     </a>
-                    <a href="https://github.com/miyatakazuya" target="_blank" class="flex items-center space-x-2 hover:text-[var(--color-retro-accent)] transition-colors">
-                         <span class="w-6 h-6 bg-gray-800 flex items-center justify-center text-white font-bold text-xs border border-black">gh</span>
+                    <a
+                        href="https://github.com/miyatakazuya"
+                        target="_blank"
+                        class="flex items-center space-x-2 hover:text-[var(--color-retro-accent)] transition-colors"
+                    >
+                        <span
+                            class="w-6 h-6 bg-gray-800 flex items-center justify-center text-white font-bold text-xs border border-black"
+                            >gh</span
+                        >
                         <span>GitHub</span>
                     </a>
-                    <a href="mailto:kazuyamiyata18@gmail.com" class="flex items-center space-x-2 hover:text-[var(--color-retro-accent)] transition-colors">
-                         <span class="w-6 h-6 bg-red-600 flex items-center justify-center text-white font-bold text-xs border border-black">@</span>
+                    <a
+                        href="mailto:kazuyamiyata18@gmail.com"
+                        class="flex items-center space-x-2 hover:text-[var(--color-retro-accent)] transition-colors"
+                    >
+                        <span
+                            class="w-6 h-6 bg-red-600 flex items-center justify-center text-white font-bold text-xs border border-black"
+                            >@</span
+                        >
                         <span>Email</span>
                     </a>
                 </div>
             </div>
-            
-            <!-- Optional: Tech Stack generic list or decorative element -->
-            <div class="border-2 border-[var(--border-color)] p-4 bg-[var(--card-bg)] opacity-80 hidden lg:block">
-                 <h3 class="font-bold border-b-2 border-dashed border-[var(--border-color)] mb-2">Status</h3>
-                 <p class="text-sm font-mono">System: ONLINE</p>
-                 <p class="text-sm font-mono">Battery: 98%</p>
-                 <p class="text-sm font-mono animate-pulse">Scanning...</p>
+
+            <div
+                class="border-2 border-[var(--border-color)] p-4 bg-[var(--card-bg)] opacity-80 hidden lg:block"
+            >
+                <h3
+                    class="font-bold border-b-2 border-dashed border-[var(--border-color)] mb-2"
+                >
+                    Status
+                </h3>
+                <p class="text-sm font-mono">System: ONLINE</p>
+                <p class="text-sm font-mono">Battery: 98%</p>
+                <p class="text-sm font-mono animate-pulse">Scanning...</p>
             </div>
         </aside>
 
-        <!-- Main Content / Projects Grid -->
         <div class="flex flex-col">
-            <h1 class="text-4xl mb-6 border-b-4 border-dashed border-[var(--border-color)] inline-block pb-2 w-fit">Selected Projects</h1>
-            
+            <h1
+                class="text-4xl mb-6 border-b-4 border-dashed border-[var(--border-color)] inline-block pb-2 w-fit"
+            >
+                Selected Projects
+            </h1>
+
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                {projects.map(project => (
-                    <ProjectCard 
-                        title={project.title} 
-                        image={project.image} 
-                        description={project.description}
-                        tags={project.tags}
-                    />
-                ))}
+                {
+                    projects.map((project) => (
+                        <ProjectCard
+                            title={project.title}
+                            image={project.image}
+                            description={project.description}
+                            tags={project.tags}
+                        />
+                    ))
+                }
             </div>
 
-             <div class="mt-8 p-3 border-2 border-[var(--border-color)] bg-yellow-100 dark:bg-yellow-900/30 dark:text-yellow-100/70 border-dashed text-center">
+            <div
+                class="mt-8 p-3 border-2 border-[var(--border-color)] bg-yellow-100 dark:bg-yellow-900/30 dark:text-yellow-100/70 border-dashed text-center"
+            >
                 <p class="text-sm">More projects loading...</p>
             </div>
         </div>

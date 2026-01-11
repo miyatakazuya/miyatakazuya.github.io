@@ -3,7 +3,7 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @theme {
-  --font-retro: "VT323", monospace;
+  --font-retro: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --color-retro-bg-light: #fdf6e3;
   --color-retro-text-light: #2e2e2e;
   --color-retro-bg-dark: #1a1a1a;
@@ -12,9 +12,6 @@
 }
 
 @layer base {
-  /* Import VT323 Font */
-  @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
-
   :root {
     --bg-color: var(--color-retro-bg-light);
     --text-color: var(--color-retro-text-light);
@@ -40,30 +37,24 @@
   html {
     font-family: var(--font-retro);
     background-color: #e2e8f0;
-    /* Light mode desktop color (Slate-200) */
     transition: background-color 0.3s;
   }
 
   html[data-theme="dark"] {
     background-color: #444;
-    /* Dark mode desktop color */
   }
 
   body {
     color: var(--text-color);
     transition: background-color 0.3s, color 0.3s;
 
-    /* Utility to hide scrollbar for Chrome/Safari/Opera */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
 
-    /* Hide scrollbar for IE, Edge and Firefox */
     .no-scrollbar {
       -ms-overflow-style: none;
-      /* IE and Edge */
       scrollbar-width: none;
-      /* Firefox */
     }
   }
 }
