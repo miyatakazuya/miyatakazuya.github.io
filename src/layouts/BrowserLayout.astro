@@ -12,9 +12,9 @@ const isProjects = pathname.startsWith("/projects");
 const isResume = pathname.startsWith("/resume");
 
 const activeClass =
-    "bg-[var(--tab-active)] border-t-2 border-x-2 border-[var(--border-color)] rounded-t-md relative -bottom-[2px] z-10 font-bold text-lg flex items-center shadow-[0px_-4px_0px_0px_var(--bg-color)]";
+    "bg-[var(--tab-active)] border-t-2 border-x-2 border-[var(--border-color)] rounded-t-md relative top-[2px] z-10 font-bold text-lg flex items-center h-[42px] md:h-[38px]";
 const inactiveClass =
-    "bg-[var(--tab-inactive)] border-t-2 border-x-2 border-[var(--border-color)] border-b-2 rounded-t-md relative top-0 hover:bg-opacity-80 text-lg flex items-center opacity-70 hover:opacity-100 mb-0";
+    "bg-[var(--tab-inactive)] border-t-2 border-x-2 border-[var(--border-color)] border-b-2 rounded-t-md relative top-0 hover:bg-opacity-80 text-lg flex items-center opacity-70 hover:opacity-100 mb-0 h-10 md:h-9";
 ---
 
 <!doctype html>
@@ -24,8 +24,17 @@ const inactiveClass =
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>{title}</title>
         <meta name="description" content="Kazuya Miyata's Retro Portfolio" />
-        <ClientRouter />
-    </head>
+    <ClientRouter />
+    <script is:inline>
+      const savedTheme = localStorage.getItem("theme");
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
+        .matches
+        ? "dark"
+        : "light";
+      const theme = savedTheme || systemTheme;
+      document.documentElement.setAttribute("data-theme", theme);
+    </script>
+  </head>
     <body
         class="h-screen w-screen overflow-hidden flex items-center justify-center md:p-4 p-0 font-retro relative"
     >
@@ -101,36 +110,34 @@ const inactiveClass =
                 </div>
 
                 <!-- Tabs Container -->
-                <div
-                    class="flex space-x-0 w-full pr-36 items-end h-full overflow-hidden"
-                >
+                <div class="flex space-x-0 w-full pr-36 items-end h-full">
                     <a
                         href="/"
-                        class={`px-6 py-2 md:py-1 h-10 md:h-9 flex-shrink-0 whitespace-nowrap transition-all ${isHome ? activeClass : inactiveClass}`}
+                        class={`px-6 py-2 md:py-1 flex-shrink-0 whitespace-nowrap transition-all ${isHome ? activeClass : inactiveClass}`}
                     >
                         Home
                     </a>
                     <a
                         href="/about"
-                        class={`px-6 py-2 md:py-1 h-10 md:h-9 flex-shrink-0 whitespace-nowrap transition-all ${isAbout ? activeClass : inactiveClass}`}
+                        class={`px-6 py-2 md:py-1 flex-shrink-0 whitespace-nowrap transition-all ${isAbout ? activeClass : inactiveClass}`}
                     >
                         About Me
                     </a>
                     <a
                         href="/research"
-                        class={`px-6 py-2 md:py-1 h-10 md:h-9 flex-shrink-0 whitespace-nowrap transition-all ${isResearch ? activeClass : inactiveClass}`}
+                        class={`px-6 py-2 md:py-1 flex-shrink-0 whitespace-nowrap transition-all ${isResearch ? activeClass : inactiveClass}`}
                     >
                         Research
                     </a>
                     <a
                         href="/projects"
-                        class={`px-6 py-2 md:py-1 h-10 md:h-9 flex-shrink-0 whitespace-nowrap transition-all ${isProjects ? activeClass : inactiveClass}`}
+                        class={`px-6 py-2 md:py-1 flex-shrink-0 whitespace-nowrap transition-all ${isProjects ? activeClass : inactiveClass}`}
                     >
                         Projects
                     </a>
                     <a
                         href="/resume"
-                        class={`px-6 py-2 md:py-1 h-10 md:h-9 flex-shrink-0 whitespace-nowrap transition-all ${isResume ? activeClass : inactiveClass}`}
+                        class={`px-6 py-2 md:py-1 flex-shrink-0 whitespace-nowrap transition-all ${isResume ? activeClass : inactiveClass}`}
                     >
                         Resume
                     </a>
@@ -215,32 +222,20 @@ const inactiveClass =
         </style>
 
         <script is:inline>
-            function setupTheme() {
-                const themeToggle = document.getElementById("theme-toggle");
-                const html = document.documentElement;
+    function setupTheme() {
+        const themeToggle = document.getElementById("theme-toggle");
+        const html = document.documentElement;
 
-                const savedTheme = localStorage.getItem("theme");
-                const systemTheme = window.matchMedia(
-                    "(prefers-color-scheme: dark)",
-                ).matches
-                    ? "dark"
-                    : "light";
-                const initialTheme = savedTheme || systemTheme;
+        const handleToggle = () => {
+            const currentTheme = html.getAttribute("data-theme");
+            const newTheme = currentTheme === "dark" ? "light" : "dark";
+            html.setAttribute("data-theme", newTheme);
+            localStorage.setItem("theme", newTheme);
+        };
 
-                if (!html.hasAttribute("data-theme")) {
-                    html.setAttribute("data-theme", initialTheme);
-                }
-
-                const handleToggle = () => {
-                    const currentTheme = html.getAttribute("data-theme");
-                    const newTheme = currentTheme === "dark" ? "light" : "dark";
-                    html.setAttribute("data-theme", newTheme);
-                    localStorage.setItem("theme", newTheme);
-                };
-
-                themeToggle?.removeEventListener("click", handleToggle);
-                themeToggle?.addEventListener("click", handleToggle);
-            }
+        themeToggle?.removeEventListener("click", handleToggle);
+        themeToggle?.addEventListener("click", handleToggle);
+    }
 
             function setupMinimize() {
                 const minimizeBtn = document.getElementById("minimize-btn");
