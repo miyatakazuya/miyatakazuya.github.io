@@ -32,10 +32,10 @@ const projects = [
 ---
 
 <BrowserLayout title="Projects | Kazuya's Portfolio">
-    <div class="max-w-5xl mx-auto">
+    <div class="w-full mx-auto">
         <h1 class="text-4xl mb-8 border-b-4 border-dashed border-[var(--border-color)] inline-block pb-2">All Projects</h1>
         
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
             {projects.map(project => (
                 <div class="border-4 border-[var(--border-color)] bg-[var(--card-bg)] shadow-[8px_8px_0px_0px_var(--border-color)] p-0 overflow-hidden flex flex-col text-[var(--text-color)] h-full">
                     

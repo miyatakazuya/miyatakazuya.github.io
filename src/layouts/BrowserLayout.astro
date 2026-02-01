@@ -24,19 +24,20 @@ const inactiveClass =
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>{title}</title>
         <meta name="description" content="Kazuya Miyata's Retro Portfolio" />
-    <ClientRouter />
-    <script is:inline>
-      const savedTheme = localStorage.getItem("theme");
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
-        .matches
-        ? "dark"
-        : "light";
-      const theme = savedTheme || systemTheme;
-      document.documentElement.setAttribute("data-theme", theme);
-    </script>
-  </head>
+        <ClientRouter />
+        <script is:inline>
+            const savedTheme = localStorage.getItem("theme");
+            const systemTheme = window.matchMedia(
+                "(prefers-color-scheme: dark)",
+            ).matches
+                ? "dark"
+                : "light";
+            const theme = savedTheme || systemTheme;
+            document.documentElement.setAttribute("data-theme", theme);
+        </script>
+    </head>
     <body
-        class="h-screen w-screen overflow-hidden flex items-center justify-center md:p-4 p-0 font-retro relative"
+        class="h-screen w-screen overflow-hidden flex items-center justify-center md:p-4 p-0 font-retro relative bg-pattern"
     >
         <div
             id="ghost-message"
@@ -48,7 +49,7 @@ const inactiveClass =
         <!-- Browser Window Container -->
         <div
             id="browser-window"
-            class="w-full h-full md:max-w-6xl md:h-[90vh] flex flex-col border-4 border-retro-text-light dark:border-retro-text-dark bg-[var(--bg-color)] shadow-2xl relative transition-all duration-500 ease-in-out z-40"
+            class="w-full h-full md:max-w-[1600px] md:h-[90vh] flex flex-col border-4 border-retro-text-light dark:border-retro-text-dark bg-[var(--bg-color)] shadow-2xl relative transition-all duration-500 ease-in-out z-40"
         >
             <!-- Browser Header -->
             <header
@@ -219,23 +220,38 @@ const inactiveClass =
                     transform: translateY(calc(95vh - 3rem));
                 }
             }
+
+            .bg-pattern {
+                background-color: white;
+                background-image: radial-gradient(#d1d5db 2px, transparent 2px);
+                background-size: 20px 20px;
+            }
+
+            /* Dark mode override */
+            :global([data-theme="dark"]) .bg-pattern {
+                background-color: #050505; /* Deep dark background */
+                background-image: radial-gradient(
+                    rgba(255, 255, 255, 0.1) 2px,
+                    transparent 2px
+                );
+            }
         </style>
 
         <script is:inline>
-    function setupTheme() {
-        const themeToggle = document.getElementById("theme-toggle");
-        const html = document.documentElement;
+            function setupTheme() {
+                const themeToggle = document.getElementById("theme-toggle");
+                const html = document.documentElement;
 
-        const handleToggle = () => {
-            const currentTheme = html.getAttribute("data-theme");
-            const newTheme = currentTheme === "dark" ? "light" : "dark";
-            html.setAttribute("data-theme", newTheme);
-            localStorage.setItem("theme", newTheme);
-        };
+                const handleToggle = () => {
+                    const currentTheme = html.getAttribute("data-theme");
+                    const newTheme = currentTheme === "dark" ? "light" : "dark";
+                    html.setAttribute("data-theme", newTheme);
+                    localStorage.setItem("theme", newTheme);
+                };
 
-        themeToggle?.removeEventListener("click", handleToggle);
-        themeToggle?.addEventListener("click", handleToggle);
-    }
+                themeToggle?.removeEventListener("click", handleToggle);
+                themeToggle?.addEventListener("click", handleToggle);
+            }
 
             function setupMinimize() {
                 const minimizeBtn = document.getElementById("minimize-btn");
