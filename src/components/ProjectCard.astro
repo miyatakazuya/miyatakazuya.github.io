@@ -1,26 +1,50 @@
 ---
+import { Image } from "astro:assets";
 const { title, image, description, tags = [], link } = Astro.props;
-const Component = link ? 'a' : 'div';
-const props = link ? { href: link, target: "_blank", rel: "noopener noreferrer" } : {};
+const Component = link ? "a" : "div";
+const props = link
+    ? { href: link, target: "_blank", rel: "noopener noreferrer" }
+    : {};
 ---
 
-<Component {...props} class="border-2 border-[var(--border-color)] bg-[var(--card-bg)] p-2 shadow-[4px_4px_0px_0px_var(--border-color)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all duration-150 cursor-pointer group h-full flex flex-col block no-underline text-[var(--text-color)]">
-    <div class="border-2 border-[var(--border-color)] overflow-hidden mb-2 relative h-48 flex-shrink-0">
-        <div class="absolute inset-0 bg-blue-900 opacity-20 mix-blend-overlay group-hover:opacity-0 transition-opacity"></div>
-        <img src={image} alt={title} class="w-full h-full object-cover transition-all duration-300" />
+<Component
+    {...props}
+    class="border-2 border-[var(--border-color)] bg-[var(--card-bg)] p-2 shadow-[4px_4px_0px_0px_var(--border-color)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all duration-150 cursor-pointer group h-full flex flex-col block no-underline text-[var(--text-color)]"
+>
+    <div
+        class="border-2 border-[var(--border-color)] overflow-hidden mb-2 relative h-48 flex-shrink-0"
+    >
+        <div
+            class="absolute inset-0 bg-blue-900 opacity-20 mix-blend-overlay group-hover:opacity-0 transition-opacity"
+        >
+        </div>
+        <Image
+            src={image}
+            alt={title}
+            width={800}
+            class="w-full h-full object-cover transition-all duration-300"
+        />
     </div>
-    <h3 class="text-xl font-bold uppercase mb-2 border-b-2 border-[var(--border-color)] pb-1">{title}</h3>
-    <p class="text-sm leading-tight flex-grow opacity-80 group-hover:opacity-100 mb-3">
+    <h3
+        class="text-xl font-bold uppercase mb-2 border-b-2 border-[var(--border-color)] pb-1"
+    >
+        {title}
+    </h3>
+    <p
+        class="text-sm leading-tight flex-grow opacity-80 group-hover:opacity-100 mb-3"
+    >
         {description}
     </p>
-    
-    {tags.length > 0 && (
-        <div class="flex flex-wrap gap-2 mt-auto">
-            {tags.map(tag => (
-                <span class="text-xs font-mono bg-yellow-100 dark:bg-zinc-800 px-1 py-0.5 border border-[var(--border-color)]">
-                    #{tag}
-                </span>
-            ))}
-        </div>
-    )}
+
+    {
+        tags.length > 0 && (
+            <div class="flex flex-wrap gap-2 mt-auto">
+                {tags.map((tag) => (
+                    <span class="text-xs font-mono bg-yellow-100 dark:bg-zinc-800 px-1 py-0.5 border border-[var(--border-color)]">
+                        #{tag}
+                    </span>
+                ))}
+            </div>
+        )
+    }
 </Component>

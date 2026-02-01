@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import kazPortrait from "../assets/kaz_portrait_updated.jpg";
 import BrowserLayout from "../layouts/BrowserLayout.astro";
 ---
 
@@ -15,8 +17,8 @@ import BrowserLayout from "../layouts/BrowserLayout.astro";
                         class="absolute inset-0 bg-blue-900 opacity-10 mix-blend-overlay"
                     >
                     </div>
-                    <img
-                        src="/images/kaz_portrait_updated.jpg"
+                    <Image
+                        src={kazPortrait}
                         alt="Kazuya Miyata"
                         class="w-full h-full object-cover transition-all duration-500"
                     />

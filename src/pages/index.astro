@@ -2,10 +2,14 @@
 import BrowserLayout from "../layouts/BrowserLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 
+import robocarImg from "../assets/robocar.jpg";
+import toothlessImg from "../assets/toothless.jpg";
+import istariImg from "../assets/istari.jpg";
+
 const projects = [
     {
         title: "UCSD ECE148 Team 14",
-        image: "/images/robocar.jpg",
+        image: robocarImg,
         description:
             "Autonomous vehicle course project using ROS2 and computer vision. Developed lane following and object detection algorithms for a 1/10th scale car.",
         tags: ["ROS2", "Python", "Computer Vision", "Autonomous Driving"],
@@ -13,14 +17,14 @@ const projects = [
     },
     {
         title: "TritonUAS",
-        image: "/images/toothless.jpg",
+        image: toothlessImg,
         description:
             "Software lead for Triton UAS, designing and programming autonomous flight systems. The pipeline processes image and telemetry data to perform coordinate transformations and object tracking.",
         tags: ["UAV", "C++", "Python", "OpenCV"],
     },
     {
         title: "Istari UAV",
-        image: "/images/istari.jpg",
+        image: istariImg,
         description:
             "Fabricated an ultra-lightweight UAV. Conducted material research on PLA variants using MATLAB and NumPy to evaluate aerial performance and optimize cost efficiency.",
         tags: ["UAV", "MATLAB", "Research", "Pandas"],

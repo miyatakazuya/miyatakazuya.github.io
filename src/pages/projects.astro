@@ -1,24 +1,29 @@
 ---
 import BrowserLayout from '../layouts/BrowserLayout.astro';
 
+import { Image } from 'astro:assets';
+import robocarImg from "../assets/robocar.jpg";
+import toothlessImg from "../assets/toothless.jpg";
+import istariImg from "../assets/istari.jpg";
+
 const projects = [
   {
     title: "UCSD ECE148 Team 14",
-    image: "/images/robocar.jpg", 
+    image: robocarImg, 
     description: "Autonomous vehicle course project using ROS2 and computer vision. Developed lane following and object detection algorithms for a 1/10th scale car. We implemented a PID controller for lane centering and a YOLO-based object detector for stop sign and pedestrian recognition. The system runs on an NVIDIA Jetson Orin Nano.",
     tags: ["ROS2", "Python", "Computer Vision", "Autonomous Driving", "NVIDIA Jetson"],
     link: "https://github.com/UCSD-ECEMAE-148/fall-2025-final-project-team-14"
   },
   {
     title: "TritonUAS",
-    image: "/images/toothless.jpg",
+    image: toothlessImg,
     description: "Software lead for Triton UAS, designing and programming autonomous flight systems. The pipeline processes image and telemetry data to perform coordinate transformations and object tracking. We compete in the AUVSI SUAS competition, where we are tasked with autonomous waypoint navigation, obstacle avoidance, and air-delivery.",
     tags: ["UAV", "C++", "Python", "OpenCV", "Docker"],
     link: null
   },
   {
     title: "Istari UAV",
-    image: "/images/istari.jpg",
+    image: istariImg,
     description: "Fabricated an ultra-lightweight UAV. Conducted material research on PLA variants using MATLAB and NumPy to evaluate aerial performance and optimize cost efficiency. The goal was to create a rapidly manufacturable drone frame that could withstand flight stresses while minimizing weight.",
     tags: ["UAV", "MATLAB", "Research", "Pandas", "Rapid Prototyping"],
     link: null
@@ -34,9 +39,8 @@ const projects = [
             {projects.map(project => (
                 <div class="border-4 border-[var(--border-color)] bg-[var(--card-bg)] shadow-[8px_8px_0px_0px_var(--border-color)] p-0 overflow-hidden flex flex-col text-[var(--text-color)] h-full">
                     
-                    <!-- Large Image Section -->
                     <div class="w-full border-b-4 border-[var(--border-color)] relative group">
-                        <img src={project.image} alt={project.title} class="w-full h-64 object-cover" />
+                        <Image src={project.image} alt={project.title} width={1000} class="w-full h-64 object-cover" />
                         <div class="absolute inset-0 bg-black opacity-0 group-hover:opacity-10 transition-opacity"></div>
                     </div>
 
