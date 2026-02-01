@@ -2,8 +2,13 @@
 import { Image } from "astro:assets";
 const { title, image, description, tags = [], link } = Astro.props;
 const Component = link ? "a" : "div";
+const isExternal = link?.startsWith("http");
 const props = link
-    ? { href: link, target: "_blank", rel: "noopener noreferrer" }
+    ? {
+          href: link,
+          target: isExternal ? "_blank" : undefined,
+          rel: isExternal ? "noopener noreferrer" : undefined,
+      }
     : {};
 ---
 

@@ -1,34 +1,195 @@
 ---
-import BrowserLayout from '../layouts/BrowserLayout.astro';
+import BrowserLayout from "../layouts/BrowserLayout.astro";
+import { Image } from "astro:assets";
+import arclabTeamPic from "../assets/research/arclab_teampic.jpg";
+import arc1 from "../assets/research/arc_1.jpg";
+import arc2 from "../assets/research/arc_2.jpg";
+import arc3 from "../assets/research/arc_3.jpg";
 
 const publications = [
-  {
-    title: "Autonomous Vehicle Research Paper",
-    authors: "Kazuya Miyata (Co-author), et al.",
-    venue: "arXiv pre-print",
-    date: "October 2025",
-    link: "https://arxiv.org/abs/2510.03532",
-    description: "Research on autonomous driving systems. (Placeholder for specific title from arXiv link provided)."
-  }
+    {
+        title: "Efficient Surgical Robotic Instrument Pose Reconstruction in Real World Conditions Using Unified Feature Detection",
+        authors:
+            "Zekai Liang, Kazuya Miyata, Xiao Liang, Florian Richter, Michael C. Yip",
+        venue: "Submitted to ICRA 2026",
+        date: "October 2025",
+        link: "https://arxiv.org/abs/2510.03532",
+        pdf: "https://arxiv.org/pdf/2510.03532",
+        description:
+            "Accurate camera-to-robot calibration is essential for vision-based robotic control, especially in minimally invasive surgery. We propose a novel framework that unifies the detection of geometric primitives through a shared encoding, training on large-scale synthetic data to achieve state-of-the-art accuracy in challenging surgical environments.",
+    },
 ];
 ---
 
 <BrowserLayout title="Research | Kazuya's Portfolio">
-    <div class="max-w-4xl mx-auto">
-        <h1 class="text-4xl mb-8 border-b-4 border-dashed border-[var(--border-color)] inline-block pb-2">Research</h1>
-        
-        <div class="space-y-6">
-            {publications.map(pub => (
-                <div class="border-2 border-[var(--border-color)] p-6 bg-[var(--card-bg)] shadow-[4px_4px_0px_0px_var(--border-color)] text-[var(--text-color)]">
-                    <h2 class="text-2xl font-bold mb-2">{pub.title}</h2>
-                    <p class="text-lg opacity-80 mb-1 font-bold">{pub.authors}</p>
-                    <p class="text-sm font-mono opacity-70 mb-4">{pub.venue} • {pub.date}</p>
-                    <p class="mb-4">{pub.description}</p>
-                    <a href={pub.link} target="_blank" class="inline-block bg-[var(--color-retro-accent)] text-black px-4 py-2 border-2 border-black hover:brightness-110 font-bold shadow-[2px_2px_0px_0px_black] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_black] transition-all">
-                        Read Paper
-                    </a>
+    <div class="max-w-7xl mx-auto">
+        <div class="space-y-10">
+            <!-- Force Rebuild: Layout Adjustment -->
+            <!-- Research Background Synopsis -->
+            <div class="max-w-7xl mx-auto mb-10 w-full">
+                <div class="flex flex-col md:flex-row gap-8 items-start">
+                    <!-- Left Column: Image Grid -->
+                    <div class="w-full md:w-[40%] flex-shrink-0">
+                        <div
+                            class="border-2 border-[var(--border-color)] p-2 bg-[var(--card-bg)] shadow-[4px_4px_0px_0px_var(--border-color)]"
+                        >
+                            <div class="grid grid-cols-2 gap-2">
+                                <div
+                                    class="col-span-2 aspect-video overflow-hidden border-2 border-[var(--border-color)] relative"
+                                >
+                                    <Image
+                                        src={arclabTeamPic}
+                                        alt="ARCLab Team"
+                                        class="w-full h-full object-cover"
+                                    />
+                                </div>
+                                <div
+                                    class="aspect-square overflow-hidden border-2 border-[var(--border-color)] relative"
+                                >
+                                    <Image
+                                        src={arc3}
+                                        alt="Research Arc 3"
+                                        class="w-full h-full object-cover"
+                                    />
+                                </div>
+                                <div
+                                    class="aspect-square overflow-hidden border-2 border-[var(--border-color)] relative"
+                                >
+                                    <Image
+                                        src={arc2}
+                                        alt="Research Arc 2"
+                                        class="w-full h-full object-cover"
+                                    />
+                                </div>
+                            </div>
+                            <div class="flex justify-center mt-2">
+                                <span
+                                    class="text-xs font-mono opacity-70 text-[var(--text-color)]"
+                                    >Pictures from my time in ARCLab!</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Content -->
+                    <div class="w-full md:w-[60%] flex flex-col">
+                        <div
+                            class="border-2 border-[var(--border-color)] p-6 bg-[var(--card-bg)] shadow-[4px_4px_0px_0px_var(--border-color)] relative text-[var(--text-color)] h-full flex flex-col justify-center"
+                        >
+                            <div class="absolute top-2 right-2 flex space-x-1">
+                                <span
+                                    class="w-2 h-2 bg-[var(--border-color)] rounded-full opacity-20"
+                                ></span>
+                                <span
+                                    class="w-2 h-2 bg-[var(--border-color)] rounded-full opacity-20"
+                                ></span>
+                            </div>
+
+                            <h1
+                                class="text-3xl mb-4 border-b-4 border-dashed border-[var(--border-color)] inline-block pb-1"
+                            >
+                                Research Background
+                            </h1>
+
+                            <div
+                                class="prose dark:prose-invert font-retro text-xl leading-relaxed space-y-6"
+                            >
+                                <div>
+                                    <h3 class="font-bold text-xl mb-1">
+                                        Undergraduate Assistant Researcher
+                                    </h3>
+                                    <a
+                                        href="https://ucsdarclab.com/"
+                                        target="_blank"
+                                        class="text-[var(--color-retro-accent)] font-bold hover:underline font-mono text-lg block md:inline"
+                                        >Advanced Robotics and Controls Lab
+                                        (ARCLab) @ UCSD</a
+                                    >
+                                    <p
+                                        class="text-sm opacity-70 font-mono mt-1"
+                                    >
+                                        April 2025 - Present
+                                    </p>
+                                    <p class="mt-4">
+                                        I mainly work with PhD Student <b
+                                            >Lucas Liang</b
+                                        > and Professor <b>Michael Yip</b>.
+                                    </p>
+                                </div>
+
+                                <div
+                                    class="border-2 border-dashed border-[var(--border-color)] p-4 bg-[var(--bg-color)]/10 rounded-sm"
+                                >
+                                    <span
+                                        class="font-bold block mb-2 text-xl border-b-2 border-[var(--border-color)] inline-block"
+                                        >Topic: Robot Pose Tracking in the Wild</span
+                                    >
+                                    <p class="mb-0 text-lg">
+                                        My work focuses on markerless robot pose
+                                        tracking in unstructured environments.
+                                        We leverage advanced computer vision to
+                                        enable autonomous calibration and
+                                        control for various morphologies—from
+                                        surgical instruments to snake robots—in
+                                        the wild.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            ))}
+            </div>
+
+            <!-- Publications -->
+            <div class="space-y-6 max-w-4xl mx-auto">
+                <h2
+                    class="text-2xl font-bold border-b-2 border-dashed border-[var(--border-color)] inline-block pb-1"
+                >
+                    Publications
+                </h2>
+                {
+                    publications.map((pub) => (
+                        <div class="border-2 border-[var(--border-color)] p-6 bg-[var(--card-bg)] shadow-[4px_4px_0px_0px_var(--border-color)] text-[var(--text-color)]">
+                            <h2 class="text-2xl font-bold mb-2">{pub.title}</h2>
+                            <p class="text-lg opacity-80 mb-1 font-bold">
+                                {pub.authors}
+                            </p>
+                            <p class="text-sm font-mono opacity-70 mb-4">
+                                {pub.venue} • {pub.date}
+                            </p>
+                            <p class="mb-6 leading-relaxed">
+                                {pub.description}
+                            </p>
+
+                            <div class="flex flex-wrap gap-4">
+                                <a
+                                    href={pub.pdf}
+                                    target="_blank"
+                                    class="inline-flex items-center gap-2 bg-[var(--color-retro-accent)] text-black px-6 py-2 border-2 border-black hover:brightness-110 font-bold shadow-[2px_2px_0px_0px_black] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_black] transition-all"
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="20"
+                                        height="20"
+                                        viewBox="0 0 24 24"
+                                        fill="currentColor"
+                                    >
+                                        <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-2.033 16.01c.564-1.789 1.632-3.932 1.821-4.474.273-1.456.236-2.896.236-3.267 0-.909-1.004-2.618-1.713-2.618-.466 0-.819.336-.819 1.258 0 .809.289 2.508 1.488 4.226-2.502 3.655-4.526 4.39-5.113 4.417-1.125.051-1.688-.829-1.688-1.55 0-.573.444-1.503 2.193-1.609 1.436-.086 2.52.88 3.595 2.617zm7.391.24c-.066.86-1.597 1.251-2.222 1.251-.233 0-.462-.054-.668-.151-1.288-.606-2.238-1.742-2.317-1.841.968-.313 2.379-.699 3.864-.699.278 0 .839.027 1.343.196.536.182.784.606.784 1.059.001.077-.008 1.656-.784.185zm-2.193-9.522c.287 0 .546 1.05.546 1.83 0 .26-.017.584-.047.939-.239 1.139-.773 2.684-1.127 3.535-.205-1.036-.312-2.12-.312-3.159 0-1.714.495-3.145.94-3.145zm-1.808 9.608c1.396.476 2.459.186 2.8.072 1.071-.357 1.776-1.139 1.776-2.134 0-.422-.124-1.03-.685-1.218-.684-.229-1.396-.226-1.777-.22-1.782.029-3.23.513-4.045.851-.271.3-1.074 1.268.04 2.228 1.455 1.25 3.125 1.588 4.881 1.536-1.294.629-2.756.985-4.301.985-5.522 0-10-4.477-10-10s4.478-10 10-10 10 4.477 10 10-4.478 10-10 10c-.822 0-1.62-.1-2.385-.291.684.02 1.954-.109 3.097-1.425.877-1.011 1.04-1.921 1.04-2.277 0-1.517-1.045-2.261-2.036-2.593-1.579-.53-2.65-.544-3.325-.503z" />
+                                    </svg>
+                                    View PDF
+                                </a>
+                                <a
+                                    href={pub.link}
+                                    target="_blank"
+                                    class="inline-flex items-center gap-2 bg-white dark:bg-zinc-800 text-[var(--text-color)] px-6 py-2 border-2 border-black hover:bg-gray-50 dark:hover:bg-zinc-700 font-bold shadow-[2px_2px_0px_0px_black] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_black] transition-all"
+                                >
+                                    View on arXiv
+                                </a>
+                            </div>
+                        </div>
+                    ))
+                }
+            </div>
         </div>
     </div>
 </BrowserLayout>
