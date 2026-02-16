@@ -25,6 +25,18 @@ const inactiveClass =
         <title>{title}</title>
         <meta name="description" content="Kazuya Miyata's Retro Portfolio" />
         <ClientRouter />
+        <!-- Hello! I'm experimenting with analytics from what I learned in my server-side class :) -->
+        <script
+            src="https://cdn.logr-in.com/LogRocket.min.js"
+            crossorigin="anonymous"></script>
+        <script is:inline>
+            window.LogRocket &&
+                window.LogRocket.init("qfwov4/personal-website-mrsc5");
+        </script>
+        <script
+            defer
+            src="https://cloud.umami.is/script.js"
+            data-website-id="b063976a-b24e-4dc0-a8bc-d898e0f50e5e"></script>
         <script is:inline>
             const savedTheme = localStorage.getItem("theme");
             const systemTheme = window.matchMedia(
