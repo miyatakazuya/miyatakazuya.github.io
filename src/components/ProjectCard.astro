@@ -41,6 +41,16 @@ const props = link
         {description}
     </p>
 
+    <div class="lg:hidden mb-3">
+        {
+            link && (
+                <span class="block w-full text-center border-2 border-[var(--border-color)] bg-[var(--header-bg)] py-1 font-bold shadow-[2px_2px_0px_0px_var(--border-color)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all text-sm">
+                    View Project
+                </span>
+            )
+        }
+    </div>
+
     {
         tags.length > 0 && (
             <div class="flex flex-wrap gap-2 mt-auto">
