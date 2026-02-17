@@ -1,5 +1,5 @@
 ---
-title: "UCSD ECE148 Team 14: Autonomous Delivery Bot"
+title: "Autonomous Logistics UGV"
 description: "Autonomous vehicle course project using ROS2 and computer vision. Developed lane following and object detection algorithms for a 1/10th scale car."
 heroImage: "robocar_horizontal.jpg"
 tags: ["ROS2", "Python", "Computer Vision", "Autonomous Driving", "NVIDIA Jetson", "YOLOv8"]
@@ -56,5 +56,16 @@ We developed several custom nodes:
 ## Results
 
 Our robot successfully navigated the final course, stopping correctly at all stop signs and delivering the payload to the correct address **80% of the time** during the final demo.
+
+<div class="relative w-full aspect-video border-4 border-[var(--border-color)] shadow-[8px_8px_0px_0px_var(--border-color)] mb-8">
+  <iframe
+    class="w-full h-full"
+    src="https://www.youtube.com/embed/VivayishKWo"
+    title="YouTube video player"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen
+  ></iframe>
+</div>
 
 ![Robot Structure](./robot_structure.png)
