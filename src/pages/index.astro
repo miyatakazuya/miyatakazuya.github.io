@@ -139,13 +139,14 @@ const projects = [
 
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                 {
-                    projects.map((project) => (
+                    projects.map((project, index) => (
                         <ProjectCard
                             title={project.title}
                             image={project.image}
                             description={project.description}
                             tags={project.tags}
                             link={project.link}
+                            priority={index === 0}
                         />
                     ))
                 }

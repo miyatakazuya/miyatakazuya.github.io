@@ -1,6 +1,13 @@
 ---
 import { Image } from "astro:assets";
-const { title, image, description, tags = [], link } = Astro.props;
+const {
+    title,
+    image,
+    description,
+    tags = [],
+    link,
+    priority = false,
+} = Astro.props;
 const Component = link ? "a" : "div";
 const isExternal = link?.startsWith("http");
 const props = link
@@ -28,6 +35,8 @@ const props = link
             alt={title}
             width={800}
             class="w-full h-full object-cover transition-all duration-300"
+            loading={priority ? "eager" : "lazy"}
+            fetchpriority={priority ? "high" : "auto"}
         />
     </div>
     <h3

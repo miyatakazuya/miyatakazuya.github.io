@@ -5,7 +5,7 @@ import { ClientRouter } from "astro:transitions";
 
 const {
     title = "Kazuya's Portfolio",
-    description = "Kazuya Miyata's Retro Portfolio",
+    description = "Kazuya Miyata's Robotics Portfolio",
     image = "/og-default.jpg",
     ogType = "website",
 } = Astro.props;
@@ -52,12 +52,16 @@ const inactiveClass =
             import.meta.env.PROD && (
                 <>
                     <script
+                        defer
                         src="https://cdn.logr-in.com/LogRocket.min.js"
                         crossorigin="anonymous"
                     />
                     <script is:inline>
-                        window.LogRocket && window.LogRocket.init(
-                        "qfwov4/personal-website-mrsc5", );
+                        window.addEventListener("load", function() {
+                            if (window.LogRocket) {
+                                window.LogRocket.init("qfwov4/personal-website-mrsc5");
+                            }
+                        });
                     </script>
                     <script
                         defer
